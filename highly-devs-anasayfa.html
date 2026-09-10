@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Highly Devs — Highly ekosistemi için API'ler, dokümantasyon ve geliştirici araçları. Ücretsiz, hızlı, geliştirici dostu."/>
+<meta name="keywords" content="highly devs, api, geliştirici, dokümantasyon, sdk, entegrasyon"/>
+<meta name="author" content="Highly Devs"/>
+<meta property="og:title" content="Highly Devs — Geliştirici Platformu"/>
+<meta property="og:description" content="Highly ekosistemine entegre olun. API'ler, dokümanlar ve araçlar tek yerde."/>
+<meta property="og:url" content="https://devs.highly.com.tr"/>
+<title>Highly Devs — Geliştirici Platformu</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06070f;--s1:#0b0d1c;--s2:#0f1125;--border:rgba(255,255,255,0.07);--text:#e8e8ff;--muted:#4a4d6a;--a1:#6366f1;--a2:#4f46e5}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.bg-orb-1{width:500px;height:500px;background:rgba(99,102,241,.12);top:-100px;left:-100px}
+.bg-orb-2{width:400px;height:400px;background:rgba(167,139,250,.08);bottom:-80px;right:-80px}
+.bg-orb-3{width:300px;height:300px;background:rgba(52,211,153,.06);top:40%;left:50%;transform:translate(-50%,-50%)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:rgba(6,7,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.n-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.n-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.n-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:18px}
+.n-actions{display:flex;gap:10px}
+.btn-outline{padding:9px 20px;border:1px solid var(--border);border-radius:999px;background:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-outline:hover{background:rgba(255,255,255,.06)}
+.btn-primary{padding:9px 20px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(99,102,241,.3)}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+
+/* Hero */
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 80px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);border-radius:999px;font-size:12px;color:#a78bfa;margin-bottom:28px;font-weight:500}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(38px,7vw,72px);font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:24px}
+.grad{background:linear-gradient(135deg,#6366f1,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:560px;line-height:1.7;margin-bottom:40px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:52px}
+.btn-big{padding:14px 32px;border-radius:999px;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;text-decoration:none;transition:all .2s;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-big-primary{border:none;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 8px 28px rgba(99,102,241,.35)}
+.btn-big-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(99,102,241,.45)}
+.btn-big-outline{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text)}
+.btn-big-outline:hover{background:rgba(255,255,255,.08)}
+.code-chip{display:flex;align-items:center;gap:10px;padding:14px 22px;background:var(--s1);border:1px solid var(--border);border-radius:14px;font-family:monospace;font-size:13px;color:#a78bfa;max-width:520px}
+.code-chip .path{color:var(--muted)}
+
+/* Stats */
+.stats-section{position:relative;z-index:2;padding:0 24px 0;max-width:800px;margin:0 auto}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.stat-item{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:24px}
+.stat-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;background:linear-gradient(135deg,#6366f1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* Features */
+.section{position:relative;z-index:2;padding:80px 24px;max-width:1000px;margin:0 auto}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,38px);font-weight:800;text-align:center;letter-spacing:-.5px;margin-bottom:12px}
+.sec-sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:48px;line-height:1.6}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.feat-card{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:24px;transition:all .22s}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.3);border-color:rgba(255,255,255,.12)}
+.fi{font-size:30px;margin-bottom:14px}
+.fn{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:7px}
+.fd{font-size:13px;color:var(--muted);line-height:1.6}
+.ftag{display:inline-block;margin-top:10px;font-size:10px;padding:3px 10px;border-radius:999px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+
+/* Nasıl çalışır */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.how-card{text-align:center;padding:28px 20px;background:var(--s1);border:1px solid var(--border);border-radius:16px}
+.how-num{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff;margin:0 auto 14px}
+.how-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px}
+.how-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Docs CTA */
+.docs-sec{position:relative;z-index:2;padding:0 24px 80px}
+.docs-box{max-width:900px;margin:0 auto;background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(167,139,250,.05));border:1px solid rgba(99,102,241,.25);border-radius:24px;padding:48px 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.docs-info h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px}
+.docs-info p{color:var(--muted);font-size:14px;max-width:420px;line-height:1.6}
+
+/* CTA */
+.cta-sec{position:relative;z-index:2;padding:0 24px 80px;text-align:center}
+.cta-box{max-width:540px;margin:0 auto;background:var(--s1);border:1px solid rgba(99,102,241,.2);border-radius:24px;padding:48px 40px;box-shadow:0 0 80px rgba(99,102,241,.08)}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
+.cta-sub{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.6}
+
+/* Footer */
+footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:32px 24px;color:var(--muted);font-size:13px}
+.footer-inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.footer-links{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.footer-links a{color:var(--muted);text-decoration:none;transition:color .2s;font-size:13px}
+.footer-links a:hover{color:var(--text)}
+.footer-copy{font-size:12px;color:var(--muted);text-align:center}
+
+@media(max-width:600px){.n-actions .btn-outline span.txt{display:none}.hero-btns{flex-direction:column;align-items:center}.stats-grid{grid-template-columns:1fr 1fr}.docs-box{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<nav>
+  <a href="index.html" class="n-logo">
+    <div class="n-mark">H</div>
+    <span class="n-brand">Highly Devs</span>
+  </a>
+  <div class="n-actions">
+    <a href="https://devs.highly.com.tr/dokumanlar.html" class="btn-outline">📄 <span class="txt">Dokümanlar</span></a>
+    <a href="#basla" class="btn-primary">Başla</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <span class="hero-badge"><span class="badge-dot"></span> Highly ekosistemi için geliştirici platformu</span>
+  <h1 class="hero-title">Highly'i kendi<br><span class="grad">projene bağla.</span></h1>
+  <p class="hero-sub">API'ler, dokümantasyon ve entegrasyon araçlarıyla Highly ekosistemine bağlanmak hiç bu kadar kolay olmamıştı. Ücretsiz, hızlı, geliştirici dostu.</p>
+  <div class="hero-btns">
+    <a href="https://devs.highly.com.tr/dokumanlar.html" class="btn-big btn-big-primary">Dokümanlara Git →</a>
+    <a href="#features" class="btn-big btn-big-outline">Keşfet ↓</a>
+  </div>
+  <div class="code-chip">
+    <span>$</span>
+    <span class="path">curl https://api.highly.com.tr/v1/ping</span>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-num">%100</div><div class="stat-lbl">Ücretsiz</div></div>
+    <div class="stat-item"><div class="stat-num">7/24</div><div class="stat-lbl">Erişilebilir</div></div>
+    <div class="stat-item"><div class="stat-num">10+</div><div class="stat-lbl">Entegre Servis</div></div>
+  </div>
+</section>
+
+<!-- Özellikler -->
+<section class="section" id="features">
+  <h2 class="sec-title">Geliştiriciler için tasarlandı</h2>
+  <p class="sec-sub">Highly ekosistemine hızlıca entegre olmanı sağlayan araçlar ve kaynaklar.</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="fi">📄</div><div class="fn">Dokümantasyon</div><div class="fd">Adım adım rehberler, örnek istekler ve referans dokümanları tek yerde.</div><span class="ftag" style="background:rgba(99,102,241,.15);color:#6366f1">Güncel</span></div>
+    <div class="feat-card"><div class="fi">🔌</div><div class="fn">API Erişimi</div><div class="fd">Highly'nin sunduğu tüm servislere REST API üzerinden erişim.</div><span class="ftag" style="background:rgba(52,211,153,.15);color:#34d399">REST</span></div>
+    <div class="feat-card"><div class="fi">🔑</div><div class="fn">API Anahtarları</div><div class="fd">Projelerin için kolayca anahtar oluştur, yönet ve kısıtla.</div><span class="ftag" style="background:rgba(245,158,11,.15);color:#f59e0b">Güvenli</span></div>
+    <div class="feat-card"><div class="fi">🧩</div><div class="fn">SDK & Örnekler</div><div class="fd">Farklı dillerde hazır kod örnekleri ile hızlı entegrasyon.</div><span class="ftag" style="background:rgba(167,139,250,.15);color:#a78bfa">Çoklu dil</span></div>
+    <div class="feat-card"><div class="fi">💬</div><div class="fn">Geliştirici Desteği</div><div class="fd">Takıldığın yerde e-posta üzerinden doğrudan bize ulaş.</div><span class="ftag" style="background:rgba(56,189,248,.15);color:#38bdf8">Destek</span></div>
+    <div class="feat-card"><div class="fi">📢</div><div class="fn">Duyurular</div><div class="fd">Servis güncellemeleri, bakım ve değişiklikleri anında takip et.</div><span class="ftag" style="background:rgba(248,113,113,.15);color:#f87171">Canlı</span></div>
+  </div>
+</section>
+
+<!-- Nasıl çalışır -->
+<section class="section" id="basla" style="padding-top:0">
+  <h2 class="sec-title">Nasıl Başlanır?</h2>
+  <p class="sec-sub">3 adımda entegrasyona başla.</p>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">1</div>
+      <div class="how-title">Dokümanları İncele</div>
+      <div class="how-desc">Kullanmak istediğin servisi ve gerekli adımları öğren.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">2</div>
+      <div class="how-title">API Anahtarı Al</div>
+      <div class="how-desc">Projen için ücretsiz bir API anahtarı oluştur.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">3</div>
+      <div class="how-title">Entegre Et</div>
+      <div class="how-desc">Örnek kodları kullanarak projene birkaç dakikada bağla.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Docs CTA -->
+<section class="docs-sec">
+  <div class="docs-box">
+    <div class="docs-info">
+      <h3>📄 Dokümantasyona göz at</h3>
+      <p>Tüm API referansları, örnek istekler ve entegrasyon rehberleri dokümanlar sayfasında.</p>
+    </div>
+    <a href="https://devs.highly.com.tr/dokumanlar.html" class="btn-big btn-big-primary">Dokümanlara Git →</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-box">
+    <div style="font-size:48px;margin-bottom:18px">🚀</div>
+    <h2 class="cta-title">Hemen entegre olmaya başla.</h2>
+    <p class="cta-sub">Dokümanları incele, API anahtarını al ve Highly ekosistemine bağlan. Tamamen ücretsiz.</p>
+    <a href="https://devs.highly.com.tr/dokumanlar.html" class="btn-big btn-big-primary">Dokümanlara Git →</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="https://devs.highly.com.tr/dokumanlar.html">Dokümanlar</a>
+      <a href="mailto:infoandhelphighly@gmail.com">İletişim</a>
+    </div>
+    <div class="footer-copy">
+      © 2026 Highly Devs. Tüm hakları saklıdır.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
